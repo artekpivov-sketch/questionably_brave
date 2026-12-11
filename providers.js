@@ -119,14 +119,17 @@ export const PROVIDERS = {
         body: JSON.stringify({
           contents,
           systemInstruction: { parts: [{ text: systemPrompt }] },
-          generationConfig: { maxOutputTokens: MAX_TOKENS },
+         generationConfig: {
+            maxOutputTokens: 8192,
+            ...(model.includes('hydrogen') || model.includes('3.8') ? { thinkingConfig: { thinkingLevel: 'LOW' } } : {}),
+          },
         }),
       };
     },
 
     parseResponse(data) {
       if (data.candidates?.[0]?.finishReason === 'MAX_TOKENS') {
-        console.warn('DM response was truncated by max_tokens limit');
+       text: data.candidates?.[0]?.content?.parts?.filter(p => !p.thought).map(p => p.text).join('') || '',
       }
       return {
         text: data.candidates?.[0]?.content?.parts?.[0]?.text || '',
