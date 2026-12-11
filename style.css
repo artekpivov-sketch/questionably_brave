@@ -1441,3 +1441,67 @@ kbd {
 .left-panel::-webkit-scrollbar,
 .right-panel .tab-content::-webkit-scrollbar,
 .narrative-area::-webkit-scrollbar { width: 4px; }
+/* === Фикс интерфейса, шрифтов и мобильной версии === */
+.location-map-mini {
+  display: none !important;
+}
+
+.top-bar-left {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.world-name,
+.location-name,
+.weather-display {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.narrative-area {
+  padding: 20px 28px;
+  gap: 16px;
+}
+
+.msg-body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #f0e6d2;
+  max-width: 72ch;
+}
+
+.player-input,
+.quick-action-btn,
+.quest-text,
+.lore-entry {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (max-width: 900px) {
+  .top-bar-center,
+  .weather-display,
+  .budget-display {
+    display: none;
+  }
+  .main-content {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .left-panel,
+  .right-panel {
+    max-height: 190px;
+    border-left: none;
+    border-right: none;
+    border-bottom: var(--border-gold);
+  }
+  .center-panel {
+    min-height: 60vh;
+    flex: 1;
+  }
+  .narrative-area {
+    padding: 14px 16px;
+  }
+}
