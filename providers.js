@@ -95,12 +95,12 @@ export const PROVIDERS = {
     name: 'Google Gemini',
     keyPlaceholder: 'AIza...',
     keyUrl: 'https://aistudio.google.com/app/apikey',
-    models: [
-      { id: 'gemini-2.5-flash-lite', label: 'Flash Lite (cheapest)', inputPer1M: 0.10, outputPer1M: 0.40 },
+  models: [
+      { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen', inputPer1M: 1.50, outputPer1M: 7.50 },
+      { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash', inputPer1M: 2.50, outputPer1M: 12.50 },
       { id: 'gemini-2.5-flash', label: 'Flash (fast)', inputPer1M: 0.30, outputPer1M: 2.50 },
-      { id: 'gemini-2.5-pro', label: 'Pro (quality)', inputPer1M: 1.25, outputPer1M: 10 },
     ],
-    defaultModel: 'gemini-2.5-flash',
+    defaultModel: 'gemini-4-hydrogen',
 
     buildRequest(apiKey, model, systemPrompt, messages) {
       // Gemini uses "user"/"model" roles and a different body structure
