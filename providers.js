@@ -127,12 +127,12 @@ export const PROVIDERS = {
       };
     },
 
-    parseResponse(data) {
+   parseResponse(data) {
       if (data.candidates?.[0]?.finishReason === 'MAX_TOKENS') {
-       text: data.candidates?.[0]?.content?.parts?.filter(p => !p.thought).map(p => p.text).join('') || '',
+        console.warn('DM response was truncated by max_tokens limit');
       }
       return {
-        text: data.candidates?.[0]?.content?.parts?.[0]?.text || '',
+        text: data.candidates?.[0]?.content?.parts?.filter(p => !p.thought).map(p => p.text).join('') || '',
         usage: {
           input_tokens: data.usageMetadata?.promptTokenCount || 0,
           output_tokens: data.usageMetadata?.candidatesTokenCount || 0,
