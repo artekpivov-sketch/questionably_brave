@@ -103,6 +103,8 @@ export const PROVIDERS = {
     defaultModel: 'gemini-4-hydrogen',
 
     buildRequest(apiKey, model, systemPrompt, messages) {
+      systemPrompt += '\n\nIMPORTANT: Always write all narrative, NPC dialogue, quest titles, item names, lore notes, and quick-action suggestions strictly in Russian. Keep all JSON keys and technical tags unchanged in English.';
+      // Gemini uses "user"/"model" roles and a different body structure
       // Gemini uses "user"/"model" roles and a different body structure
       const contents = messages.map(m => ({
         role: m.role === 'assistant' ? 'model' : 'user',
