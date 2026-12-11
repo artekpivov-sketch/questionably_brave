@@ -1,12 +1,12 @@
 // story.js — Story file (story.md) read/write via localStorage
 
 const STORY_KEY = 'chronicles_story_md';
-const MAX_INJECT_CHARS = 4000;
+const MAX_INJECT_CHARS = 40000;
 
 export function initStory(worldName, party, worldSeed) {
   const timestamp = new Date().toISOString().slice(0, 10);
   const partyLines = party.map(c => {
-    const role = c.isPlayer ? 'The player character.' : '';
+    const role = c.isPlayer ? 'Персонаж игрока.' : '';
     return `- **${c.name}** — ${c.race} ${c.cls}, Level ${c.level}. ${role}`;
   }).join('\n');
 
@@ -22,11 +22,14 @@ ${partyLines}
 ## Key NPCs
 
 ## Places Visited
-- ${party[0] ? 'The party begins their journey.' : ''}
+- ${party[0] ? 'Отряд начинает своё путешествие.' : ''}
 
 ## Quest Log
 
 ## World Lore
+- Сеттинг: Мрачное тёмное фэнтези (впиши сюда свой мир, законы магии, фракции и главную угрозу).
+- Тон игры: Серьёзный, атмосферный, без шаблонных гоблинов и глупых шуток.
+- Начало: Отряд стартует в ... (можешь задать конкретную завязку).
 
 ## Story Log
 
@@ -46,13 +49,20 @@ export function setStory(content) {
 export function getStoryForPrompt() {
   const full = getStory();
   if (full.length <= MAX_INJECT_CHARS) return full;
-  // Inject tail — most recent context
-  return '...[earlier story omitted]...\n\n' + full.slice(-MAX_INJECT_CHARS);
+
+  const marker = '## Story Log';
+  const idx = full.indexOf(marker);
+  if (idx === -1) return full.slice(-MAX_INJECT_CHARS);
+
+  const header = full.slice(0, idx + marker.length);
+  const tailBudget = Math.max(2000, MAX_INJECT_CHARS - header.length);
+  const logTail = full.slice(idx + marker.length).slice(-tailBudget);
+  return `${header}\n\n...[ранние события сжаты]...\n${logTail}`;
 }
 
 export function appendTurn({ turn, location, playerAction, dmSummary }) {
   let content = getStory();
-  const entry = `\n### Turn ${turn}\n**Location:** ${location}\n**Player:** ${playerAction}\n**DM:** ${dmSummary.slice(0, 300)}\n`;
+  const entry = `\n### Turn ${turn}\n**Location:** ${location}\n**Player:** ${playerAction}\n**DM:** ${dmSummary.slice(0, 500)}\n`;
   content += entry;
   localStorage.setItem(STORY_KEY, content);
 }
